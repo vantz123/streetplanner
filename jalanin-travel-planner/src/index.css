@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-coral: #F2493D;
+  --color-coral-dark: #D9382C;
+  --color-coral-soft: #FFE4E0;
+  --color-teal: #0B8F90;
+  --color-teal-dark: #087071;
+  --color-teal-soft: #D8F1F0;
+  --color-sun: #F5A524;
+  --color-sun-soft: #FFEFCF;
+  --color-cream: #FDF7F2;
+  --color-sand: #F5ECE3;
+  --color-line: #E8DDD2;
+  --color-ink: #1B2B34;
+  --color-muted: #5E7480;
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-cream);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  input, select, textarea, button {
+    font-family: inherit;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Leaflet tweaks matching Sunset Lagoon */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #eaf2f1;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(27, 43, 52, 0.14);
+  color: #1B2B34;
+}
+.leaflet-popup-content {
+  margin: 12px 14px;
+  line-height: 1.45;
+}
+.custom-pin {
+  background: transparent;
+  border: none;
+}
+
+/* Print / Save PDF styles */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #1B2B34 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-shadow-none {
+    box-shadow: none !important;
+    border-color: #d7cec4 !important;
+  }
+}
